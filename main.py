@@ -49,7 +49,11 @@ def init_config():
                 config['tiku']
                 )
     else:
-        return (args.username, args.password, args.list.split(",") if args.list else None, int(args.speed) if args.speed else 1,None)
+        return (args.username or os.getenv("CX_USERNAME"),
+                args.password or os.getenv("CX_PASSWORD"),
+                args.list.split(",") if args.list else None,
+                int(args.speed) if args.speed else 1,
+                None)
 
 class RollBackManager:
     def __init__(self) -> None:
