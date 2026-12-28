@@ -18,3 +18,10 @@ chmod +x run.sh
 ```
 
 `-l` 可省略以交互方式选择课程；账号和密码也可在启动后输入。请勿将包含真实账号密码的 `config.ini` 提交到版本库。
+
+## 在 GitHub Actions 中运行
+
+1. 打开仓库 **Settings → Secrets and variables → Actions**，新增 `CX_USERNAME` 和 `CX_PASSWORD` 两个 Repository secret。
+2. 打开 **Actions → Test github actions → Run workflow**，填写课程 ID（多个 ID 用英文逗号分隔）。
+
+工作流仅手动触发，不会在每次推送时自动运行。账号密码通过 Actions secrets 注入，不要写入工作流文件或提交到仓库。
